@@ -7,7 +7,7 @@ private:
   float ambient = 0.15f;
 
 public:
-  Raster(GenericDisplay *display, Scene *scene, float light_dir[3])
+  Raster(Window *display, Scene *scene, float light_dir[3])
       : GenericRender(display, scene, light_dir) {}
   void render() override;
 };

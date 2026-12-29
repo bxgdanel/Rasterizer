@@ -17,5 +17,13 @@ class Window{
     int GetHeight(){return m_height;}
 
     private:
-    static LRESULT CALLBACK WindowProc(HWND hwnd)
-}
+    static LRESULT CALLBACK WindowProc(HWND hwnd,UINT uMsg, WPARAM wParam, LPARAM lParam);
+    LRESULT HandleMessage(UINT uMsg, WPARAM wParam, LPARAM lParam);
+
+    HINSTANCE m_hInstance;
+    HWND m_hwnd;
+    int m_width;
+    int m_height;
+    bool m_running;
+    BITMAPINFO m_bmi;
+};

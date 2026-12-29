@@ -1,6 +1,6 @@
 #include "generic.h"
 
-GenericRender::GenericRender(GenericDisplay *disp, Scene *sc, float light[3]) {
+GenericRender::GenericRender(Window *disp, Scene *sc, float light[3]) {
   display = disp;
   scene = sc;
   light_direction[0] = light[0];

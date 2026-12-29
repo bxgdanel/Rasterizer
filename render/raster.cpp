@@ -16,7 +16,8 @@ TODO:
 compute bounding box + iterate over points in bounding box
 */
 void Raster::render() {
-  display->clear();
+  
+  std::vector<uint32_t> buffer(display->GetWidth() * display->GetHeight(), 0);
   for (Object *obj : scene->objects) {
     std::vector<std::pair<float, float>> projected_points =
         project(obj->vertex);
@@ -33,8 +34,8 @@ void Raster::render() {
 
       float b_top= std::min(p1.second,std::min(p2.second,p3.second));
       float b_bot = std::max(p1.second,std::max(p2.second,p3.second));
-      for(int j = std::max(b_top,(float)0) ;j<=std::min(b_bot,(float)display->getHeight());j++)
-        for(int i = std::max(b_left,(float)0);i<=std::min(b_right,(float)display->getWidth());i++){
+      for(int j = std::max(b_top,(float)0) ;j<=std::min(b_bot,(float)display->GetHeight()-1);j++)
+        for(int i = std::max(b_left,(float)0);i<=std::min(b_right,(float)display->GetWidth()-1);i++){
           float v1 = edgefn(i, j, p1.first, p1.second, p2.first, p2.second);
           float v2 = edgefn(i, j, p1.first, p1.second, p3.first, p3.second);
           float v3 = edgefn(i, j, p3.first, p3.second, p2.first, p2.second);
@@ -43,9 +44,13 @@ void Raster::render() {
             brightness = brightness < 0 ? 0 : brightness;
             brightness += ambient;
             brightness = brightness > 1.0f ? 1.0f : brightness;
-            display->display_buffer[j][i] = brightness;
+
+            uint8_t c = static_cast<uint8_t>(brightness * 255.0f);
+            buffer[j * display->GetWidth() + i] = (c<<16) | (c<<8) | c;
+            //display->display_buffer[j][i] = brightness;
         }
       }
     }
   }
+        display->DrawBuffer(buffer.data(), display->GetWidth(), display->GetHeight());
 }
